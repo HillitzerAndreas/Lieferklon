@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lieferklon</title>
+    <link rel="icon" href="./img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body onload="renderDishes(), renderBasket(), showResponsiveBasketContainer()">
+    <header>
+        <div class="header-left">
+            <img class="header-icons arrow-left" src="./img/previous.png" alt="">
+
+            <a href="#" class="logo-link">
+                <img class="header-icons" src="./img/logo.png" alt="">
+                <span class="logo-name">Lieferklon</span>
+            </a>
+        </div>
+
+       <p class="page-title">Speisekarte</p>
+
+        <div class="header-right">
+            <img class="header-icons" src="./img/german.png" alt="">
+            <img class="header-icons" src="./img/menu.png" alt="">
+        </div>
+    </header>
+    <main class="main-container">
+        <section class="left-side">
+            <section class="basic-infos">
+                <img src="./img/pizza.jpg" class="preview-img" alt="Pizza aus dem Restaurant Cucina Italiana">
+                <div class="description">
+                    <div class="restaurant-name">
+                        <h1>Cucina Italiana</h1>
+                        <div class="description-symbols">
+                            <img src="./img/information.png" alt="" class="info-like-symbols">
+                            <img src="./img/heart.png" alt="" class="info-like-symbols">
+                        </div>
+                    </div>
+                    <div class="rating">
+                        <img src="./img/stars.png" class="stars" alt="4 von 5 Sternen">
+                        <span class="amount-ratings">352 Bewertungen</span>
+                    </div>
+                    <nav class="food-types" aria-label="Speisekategorien">
+                        <a href="#salad" class="food-type-link">Salate</a>
+                        <a href="#pizza" class="food-type-link">Pizza</a>
+                        <a href="#pasta" class="food-type-link">Pasta</a>
+                    </nav>
+                </div>
+            </section>
+            <section class="dishes" id="dishes" aria-label="Speisekarte"></section>
+        </section>
+        <aside class="right-side">
+            <h2 class="shopping-basket-headline">Warenkorb</h2>
+            <div class="order-options">
+                <button type="button" class="certain-order-option">
+                    <img src="./img/delivery.png" class="order-option-img">
+                    <div class="order-option-text">
+                        <span class="order-option-title">Lieferung</span>
+                        <span class="order-option-time">30 - 55 min</span>
+                    </div>
+                </button>
+            </div>
+            <div id="basket-container" class="basket-container"></div>
+        </aside>
+        <div id="overlay" onclick="closeOverlay()">
+            <div class="mobile-overlay">
+                <h2 id="overlay-text">Vielen Dank für deine Bestellung!</h2>
+            </div>
+        </div>
+    </main>
+    <div id="responsive-basket-container" style="display: none;">
+        <button type="button" id="responsive-basket-btn" onclick="responsiveBasket()">
+            <span class="responsive-basket-btn-txt">Warenkorb</span>
+        </button>
+    </div>
+    <div id="responsive-basket" class="responsive-basket hidden">
+        <div class="respBasketHeader">
+            <h2>Warenkorb</h2>
+            <button type="button" onclick="closeResponsiveBasket()" class="close-button"
+                aria-label="Warenkorb schließen">
+                <img src="./img/close.png" alt="">
+            </button>
+        </div>
+        <div class="mobile-order-options-section">
+            <div class="mobile-order-options">
+                <button class="certain-order-option">
+                    <img src="./img/delivery.png" class="order-option-img" alt="">
+                    <div class="order-option-text">
+                        <span style="padding-bottom: 3px;">Lieferung</span>
+                        <span style="font-size: 12px;">30 - 55 min</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-basket"></div>
+    </div>
+    <footer>
+        <nav aria-label="Rechtliche Informationen">
+            <a href="#" class="footer-links">Datenschutz</a>
+            <a href="#" class="footer-links">Impressum</a>
+        </nav>
+    </footer>
+</body>
+
+</html>
